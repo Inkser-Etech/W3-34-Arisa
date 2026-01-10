@@ -63,7 +63,7 @@ export default function Square(){
 const styles =StyleSheet.create({
     container:{
         flex: 1,
-        backgroundColor:"skyblue",
+        backgroundColor:"#CCFFFF",
         justifyContent:"center",
         alignItems:"center",
         gap:20
@@ -76,7 +76,7 @@ const styles =StyleSheet.create({
     textInput:{
         borderWidth:1,
         width:"80%",
-        borderColor:"blue",
+        borderColor:"#00CCFF",
         padding:10
     }
     

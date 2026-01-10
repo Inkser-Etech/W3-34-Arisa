@@ -5,13 +5,13 @@ import {useRouter} from "expo-router"
 export default function Square(){
     const router = useRouter()
     const[width,setWidth] = useState("")
-    const [lenght,setLenght] = useState("")
+    const [length,setLenght] = useState("")
      const [area, setArea] = useState(0)
 
      function calSquare(){
 
         const w = parseFloat (width) || 0
-        const l = parseFloat (lenght) || 0
+        const l = parseFloat (length) || 0
 
         let result = w * l
         setArea(result)
@@ -20,7 +20,7 @@ export default function Square(){
     return(
         <View style ={styles.container}>
             <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
-        <Text>กว้าง {width} ซม. ยาว {lenght} ซม. พื้นที่คือ{area}ตร.ซม.</Text>
+        <Text>กว้าง {width} ซม. ยาว {length} ซม. พื้นที่คือ{area}ตร.ซม.</Text>
 
             <Button title="กลับไปหน้าแรก"onPress={() => router.navigate('/')} />
 
@@ -32,7 +32,7 @@ export default function Square(){
                 onChangeText={(W) => setWidth(W)}/>
 
                 <TextInput 
-                value={lenght.toString()}
+                value={length.toString()}
                 onChangeText={(l) => setLenght(l)}
                 style={styles.textInput}
                 placeholder="กรอกความยาว"/>
@@ -46,7 +46,7 @@ export default function Square(){
 const styles =StyleSheet.create({
     container:{
         flex: 1,
-        backgroundColor:"skyblue",
+        backgroundColor:"#CCFFCC",
         justifyContent:"center",
         alignItems:"center",
         gap:20
@@ -59,7 +59,7 @@ const styles =StyleSheet.create({
     textInput:{
         borderWidth:1,
         width:"80%",
-        borderColor:"blue",
+        borderColor:"#33CC66",
         padding:10
     }
     
