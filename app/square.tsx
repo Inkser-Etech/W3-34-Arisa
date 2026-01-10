@@ -4,23 +4,40 @@ import{useState} from "react";
 import {useRouter} from "expo-router"
 export default function Square(){
     const router = useRouter()
-    const[width,setWidth] = useState(0)
-    const [length, setLength] = useState(0)
+    const[width,setWidth] = useState("")
+    const [lenght,setLenght] = useState("")
      const [area, setArea] = useState(0)
+
+     function calSquare(){
+
+        const w = parseFloat (width) || 0
+        const l = parseFloat (lenght) || 0
+
+        let result = w * l
+        setArea(result)
+     }
 
     return(
         <View style ={styles.container}>
             <Text style={styles.mainTitle}>คำนวณพื้นที่สี่เหลี่ยม</Text>
-            <Button title="ไปหน้า 2"onPress={() => router.navigate('/')} />
+        <Text>กว้าง {width} ซม. ยาว {lenght} ซม. พื้นที่คือ{area}ตร.ซม.</Text>
 
+            <Button title="กลับไปหน้าแรก"onPress={() => router.navigate('/')} />
+
+         <Button title="ไปหน้าการหาปริมาตรลูกบาศก์"onPress={() => router.navigate('/cubicvolume')} />
                 <TextInput 
                 style={styles.textInput} 
                 placeholder="กรอกความกว้าง"
                 value={width.toString()}
-                onChangeText={(W) => setWidth(Number(W))}/>
-                <TextInput style={styles.textInput} placeholder="กรอกความยาว"/>
+                onChangeText={(W) => setWidth(W)}/>
 
-                <Button title="คำนวณ"/>
+                <TextInput 
+                value={lenght.toString()}
+                onChangeText={(l) => setLenght(l)}
+                style={styles.textInput}
+                placeholder="กรอกความยาว"/>
+
+                <Button title="คำนวณ" onPress={() => calSquare()}/>
         </View>
     )
 }

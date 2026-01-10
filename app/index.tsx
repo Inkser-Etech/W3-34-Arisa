@@ -7,8 +7,8 @@ export default function App(){
 
     return(
         <View style ={styles.container}>
-            <Text style={styles.mainTitle}>หน้าแรก</Text>
-            <Button title="ไปหน้า 2" onPress={() => router.navigate('/square')}/>
+            <Text style={styles.mainTitle}>ยินดีต้อนรับ</Text>
+            <Button title="กดที่นี่เพื่อคำนวณ" onPress={() => router.navigate('/square')}/>
         </View>
     )
 }
